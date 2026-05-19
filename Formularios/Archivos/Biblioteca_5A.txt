@@ -1,0 +1,96 @@
+;.-.-.-.-.-.-.-.-.-.-.-.-Biblioteca de Macros-.-.-.-.-.-.-.-.-.-.-.-.
+;.-.-.-.-.-.-.-.-.-.-.-.-.-Sección de Macros-.-.-.-.-.-.-.-.-.-.-.-.-
+cursor macro ren, col, pag
+    mov AH, 2; Cursor
+    mov DH, ren; Renglon
+    mov DL, col; Columna
+    mov BH, pag; Pagina
+    int 10h
+cursor endm
+
+imp_sincolor macro cadena
+    mov AH, 9
+    lea DX, cadena     
+    int 21h
+imp_sincolor endm 
+
+colores macro cx_val, color
+    mov AH, 9
+    mov CX, cx_val
+    mov AL, 32
+    mov BH, 0
+    mov BL, color
+    int 10h
+colores endm
+
+rastreo macro
+    mov AH, 0
+    int 16h
+rastreo endm
+
+imprimir macro caracter
+    mov AH, 5
+    mov DL, caracter
+    int 21h
+imprimir endm
+
+newpage macro
+    mov AH, 5
+    mov DL, 12
+    int 21h
+newpage endm
+;.-.-.-.-.-.-.-.-.-.-.-.-.-Fin de Macros-.-.-.-.-.-.-.-.-.-.-.-.-.-.
+;.-.-.-.-.-.-.-.-Macros para Carpeta y Archivos-.-.-.-.-.-.-.-.
+crear_carpeta macro ruta
+    mov AH, 39H
+    lea DX, ruta
+    int 21h
+crear_carpeta endm 
+
+crear_archivo macro ruta, tipo; Tipo: 32 para archivos del usuario
+    mov AH, 3ch
+    mov AL, tipo
+    lea DX, ruta
+    int 21h
+crear_archivo endm
+
+abrir_archivo macro ruta, modo
+        ;Modo
+        ;0: Solo lectura
+        ;1: Solo escritura
+        ;2: Lectura / Escritura
+    mov AH, 3dh
+    lea DX, ruta
+    mov AL, modo
+    int 21h
+abrir_archivo endm
+
+escribir_archivo macro id, cantidad, datos
+    mov AH, 40h
+    mov BX, ID
+    mov cx, cantidad
+    lea DX, datos
+    int 21h
+escribir_archivo endm
+
+lectura_archivo macro id, cantidad, leidos
+    mov AH, 3fh
+    mov BX, id
+    mov CX, cantidad
+    lea DX, leidos
+    int 21h
+lectura_archivo endm
+
+cerrar_archivo macro id
+    mov AH, 3Eh
+    mov BX, id
+    int 21h
+cerrar_archivo endm
+
+;.-.-.-.-.-.-Fin Macros para Carpeta y Archivos-.-.-.-.-.-.-.-.
+
+lectura_cadena macro cadena
+    mov AH, 10
+    lea DX, cadena
+    int 21h
+lectura_cadena endm

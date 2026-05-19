@@ -1,0 +1,14 @@
+program ProyectoHibridoKV_Sentinel;
+
+uses
+  Vcl.Forms,
+  Forma_Principal in '..\..\..\Embarcadero\Studio\Projects\Forma_Principal.pas' {FormaPrincipal};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TFormaPrincipal, FormaPrincipal);
+  Application.Run;
+end.

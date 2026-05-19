@@ -1,0 +1,43 @@
+unit Forma_Info_Opciones;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Imaging.jpeg,
+  Vcl.Imaging.pngimage, Vcl.ExtCtrls;
+
+type
+  TForm3 = class(TForm)
+    Panel2: TPanel;
+    Panel1: TPanel;
+    Panel3: TPanel;
+    Panel4: TPanel;
+    Image4: TImage;
+    Image5: TImage;
+    Panel5: TPanel;
+    Panel6: TPanel;
+    Image1: TImage;
+    Image2: TImage;
+    Image3: TImage;
+    BtnTCritica: TButton;
+    BtnRegresar: TButton;
+    Image6: TImage;
+    Image7: TImage;
+    BtnProbInc: TButton;
+    BtnBateriaRest: TButton;
+    BtnTriangInt: TButton;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form3: TForm3;
+
+implementation
+
+{$R *.dfm}
+
+end.
